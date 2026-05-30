@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智海Mo × 101计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   001 学术文档型 — 7页压缩版
+   ============================================ */
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --border: #e2ddd4;
+  --border-subtle: #eeeae3;
+  --text: #1a1918;
+  --text-secondary: #5a5750;
+  --text-muted: #9e9890;
+  --accent: #1a7f64;
+  --accent-light: #d1efe5;
+  --accent-2: #5b4ea8;
+  --accent-2-light: #e9e5f8;
+  --yellow: #b45309;
+  --yellow-light: #fef3c7;
+  --cyan: #0891b2;
+  --cyan-light: #cffafe;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg); color: var(--text);
+  height: 100%; overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--accent); width: 0%; transition: width 0.3s; z-index: 200; }
+
+#nav { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; z-index: 200; }
+#nav button { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); border-radius: 5px; padding: 5px 14px; cursor: pointer; font-size: 13px; font-family: inherit; }
+#nav button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+#nav span { font-size: 12px; color: var(--text-muted); }
+
+.slide { display: none; width: 100%; height: 100%; position: relative; }
+.slide.active { display: flex; flex-direction: column; }
+.slide-num { position: absolute; bottom: 14px; right: 28px; font-size: 11px; color: var(--text-muted); }
+
+/* COVER */
+.slide-cover { padding: 56px 56px 64px; justify-content: center; }
+.slide-cover .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.slide-cover h1 { font-family: 'Noto Serif SC', Georgia, serif; font-size: 58px; font-weight: 700; line-height: 1.2; letter-spacing: -0.3px; color: var(--text); max-width: 960px; margin-bottom: 16px; border-left: 5px solid var(--accent); padding-left: 20px; }
+.slide-cover .subtitle { font-size: 20px; color: var(--text-secondary); max-width: 800px; line-height: 1.7; margin-bottom: 32px; padding-left: 25px; }
+.slide-cover .meta { padding-top: 22px; border-top: 1px solid var(--border); max-width: 720px; padding-left: 25px; display: flex; flex-direction: column; gap: 4px; }
+.slide-cover .meta .name { font-size: 16px; font-weight: 600; color: var(--text); }
+.slide-cover .meta .role { font-size: 14px; color: var(--text-muted); }
+
+/* CONTENT */
+.slide-content { padding: 40px 56px 64px; overflow: auto; }
+.slide-content .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.slide-content .section-label::before { content: ''; display: block; width: 18px; height: 2px; background: var(--accent); }
+.slide-content h2 { font-family: 'Noto Serif SC', Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1.2; color: var(--text); margin-bottom: 16px; max-width: 1020px; }
+
+.body-text { font-size: 17px; color: var(--text-secondary); line-height: 1.75; max-width: 900px; margin-bottom: 12px; }
+.body-text strong { color: var(--text); font-weight: 600; }
+
+/* section-title used in merged pages */
+.slide-content .sec-title { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: start; }
+.col { display: flex; flex-direction: column; }
+
+.doc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; margin-bottom: 10px; }
+.doc-card h3 { font-family: 'Noto Serif SC', Georgia, serif; font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+.doc-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.doc-card.card-accent { border-left: 4px solid var(--accent); }
+.doc-card.card-yellow { border-left: 4px solid var(--yellow); }
+.doc-card.card-cyan { border-left: 4px solid var(--cyan); }
+.doc-card.card-violet { border-left: 4px solid var(--accent-2); }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; }
+.badge.green { background: var(--accent-light); color: var(--accent); }
+.badge.yellow { background: var(--yellow-light); color: var(--yellow); }
+.badge.cyan { background: var(--cyan-light); color: var(--cyan); }
+.badge.violet { background: var(--accent-2-light); color: var(--accent-2); }
+.badge.muted { background: var(--border-subtle); color: var(--text-muted); }
+
+.pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill { display: flex; flex-direction: column; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; min-width: 88px; text-align: center; }
+.pill .v { font-size: 36px; font-weight: 700; color: var(--accent); line-height: 1; }
+.pill .l { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.pill.green .v { color: var(--accent); }
+.pill.yellow .v { color: var(--yellow); }
+.pill.cyan .v { color: var(--cyan); }
+.pill.violet .v { color: var(--accent-2); }
+
+.feature-list { list-style: none; }
+.feature-list li { padding: 6px 0; border-bottom: 1px solid var(--border-subtle); display: flex; gap: 8px; font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
+.feature-list li:last-child { border-bottom: none; }
+.feature-list li::before { content: '·'; color: var(--accent); flex-shrink: 0; }
+
+.univ-list { list-style: none; }
+.univ-list li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
+.univ-list li:last-child { border-bottom: none; }
+.univ-list .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.univ-list .name { font-weight: 600; color: var(--text); width: 180px; flex-shrink: 0; }
+.univ-list .note { color: var(--text-muted); }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th { text-align: left; padding: 8px 12px; background: var(--accent-light); color: var(--accent); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border-bottom: 2px solid var(--border); }
+.data-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.data-table tr:hover td { background: var(--border-subtle); }
+
+.tl { display: flex; flex-direction: column; }
+.tl-item { display: flex; gap: 14px; align-items: flex-start; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 4px; }
+.tl-line { width: 2px; background: var(--border); margin-left: 4px; }
+.tl-item h4 { font-size: 15px; color: var(--accent); font-weight: 600; margin-bottom: 3px; }
+.tl-item p { font-size: 12px; color: var(--text-muted); }
+
+.hbox { background: var(--accent-light); border: 1px solid rgba(26,127,100,0.2); border-radius: 8px; padding: 10px 16px; margin: 8px 0; }
+.hbox h4 { color: var(--accent); font-size: 14px; margin-bottom: 4px; }
+.hbox p { font-size: 14px; color: var(--text-secondary); }
+
+.slide-section { padding: 52px 56px 64px; justify-content: center; align-items: flex-start; }
+.slide-section .tag { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
+.slide-section .quote { font-family: 'Noto Serif SC', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1.2; color: var(--text); margin-bottom: 16px; }
+.slide-section .sub { font-size: 20px; color: var(--text-secondary); max-width: 780px; line-height: 1.75; margin-bottom: 28px; }
+.slide-section .meta { font-size: 14px; color: var(--text-muted); }
+
+/* small label row */
+.label-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.label-row .lb { background: var(--accent-light); border: 1px solid rgba(26,127,100,0.2); border-radius: 20px; padding: 2px 10px; font-size: 11px; color: var(--accent); font-weight: 500; }
+
+/* ── NOTES PANEL ── */
+#notesPanel {
+  position: fixed; top: 0; right: 0; width: 380px; height: 100%;
+  background: var(--surface); border-left: 1px solid var(--border);
+  display: none; flex-direction: column; z-index: 300;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.08);
+}
+#notesPanel.open { display: flex; }
+.notes-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--accent-light); flex-shrink: 0; }
+.notes-header span { font-size: 14px; font-weight: 600; color: var(--accent); }
+.notes-header button { background: transparent; border: none; cursor: pointer; font-size: 16px; color: var(--text-muted); padding: 4px; }
+.notes-header button:hover { color: var(--text); }
+.notes-body { flex: 1; overflow: auto; padding: 20px 20px 32px; }
+.notes-body .slide-notes { display: none; }
+.notes-body .slide-notes.active { display: block; }
+.notes-body h4 { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
+.notes-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 10px; }
+.notes-body p strong { color: var(--text); font-weight: 600; }
+.notes-body .time-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; background: var(--border-subtle); padding: 4px 10px; border-radius: 4px; display: inline-block; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="nav">
+  <button onclick="prev()">←</button>
+  <button onclick="next()">→</button>
+  <span id="counter">1 / 7</span>
+  <button id="notesBtn" onclick="toggleNotes()" title="讲者备注 (S)" style="border-color:var(--accent);color:var(--accent);">备注</button>
+</div>
+
+<!-- 讲者备注面板 -->
+<div id="notesPanel">
+  <div class="notes-header">
+    <span>📝 讲者备注</span>
+    <button onclick="toggleNotes()">✕ 关闭</button>
+  </div>
+  <div class="notes-body">
+
+    <div class="slide-notes" id="notes-s01">
+      <div class="time-hint">⏱ 约30秒</div>
+      <h4>页1 · 封面</h4>
+      <p>各位老师、各位专家，大家好。</p>
+      <p>我是来自浙江大学的李骏翔，也是智海Mo人工智能教学实训平台的联合创始人。</p>
+      <p>今天这个场合，我想从一个<strong>一线教学平台</strong>的角度，跟大家聊聊我们在CS&amp;AI「101计划」里看到了什么机会，以及智海Mo能做什么。</p>
+    </div>
+
+    <div class="slide-notes" id="notes-s02">
+      <div class="time-hint">⏱ 约70秒</div>
+      <h4>页2 · 平台概览 + 核心功能</h4>
+      <p>先简单介绍一下智海Mo。</p>
+      <p>这个平台诞生于浙江大学，是潘云鹤院士发起的「智海」新一代人工智能科教平台的<strong>核心组成部分</strong>。我们在2021年就开始投入建设，核心目标是解决一个根本问题——有教材、有大纲，但缺平台。</p>
+      <p>目前平台已经服务<strong>50多所院校，15万以上的师生用户</strong>，上线了300多门标准课程和2000多个数据集。</p>
+      <p>平台入选了教育部首批「人工智能+高等教育」典型案例（全国首批18个），核心技术还拿到了教育部科技进步一等奖。</p>
+      <p>智海Mo能做什么？六个字：<strong>上课、学习、评估</strong>，加<strong>算力、环境、协同</strong>。</p>
+      <p>上课我们有SPOC授课系统加Mo-Tutor智能导学；学习方面提供一站式的Jupyter Notebook实训环境，学生不需要本地配置，打开浏览器就能动手；评估我们有「学-练-评」闭环，加上代码自动评测。</p>
+      <p>算力这一块，我们搭建了跨校的算力池，按课程需求分配，学生不需要自己去申请服务器。环境整备我们做了一键课程配套镜像，框架、数据集、预训练模型全部预装好，老师和学生直接上手。</p>
+    </div>
+
+    <div class="slide-notes" id="notes-s03">
+      <div class="time-hint">⏱ 约50秒</div>
+      <h4>页3 · 101计划落地缺口</h4>
+      <p>说完了我们能做什么，我想说说我们观察到的101计划的落地缺口。</p>
+      <p>课程体系方面，15门主干核心课、10门拓展课、2门综合实验，教材已经完备，这是非常好的基础。</p>
+      <p>但是从课程到教学，还差最后一公里。上课系统各校自建或者借用MOOC平台，学生学习主要靠Moodle或者本地工具，评估基本靠人工阅卷，算力各校独立管理，环境需要手动配置——这五件事，在每所高校都是重复建设、重复消耗。</p>
+      <p>15所试点高校进度不一，缺乏统一的数字化基础设施，共建共选、学分互认的落地成本很高。</p>
+      <p>换句话说：<strong>有教材、有大纲，缺的是让教师少操心、让学生动手做的平台。</strong></p>
+    </div>
+
+    <div class="slide-notes" id="notes-s04">
+      <div class="time-hint">⏱ 约60秒</div>
+      <h4>页4 · 华东六校 + Datawhale合作</h4>
+      <p>其实这些挑战我们已经在华东六校AI+X微专业中尝试解决过了。</p>
+      <p><strong>2021年</strong>，浙江大学牵头，联合复旦、上交、南大、中科大、同济，一起做了AI+X微专业。微专业的学分可以转换成各校的公共选修课学分，修完以后由六校联合签发证书。智海Mo在这个过程中，为六校提供了统一的数字化教学平台，实现跨校学分互认的技术支撑。</p>
+      <p>另外一块是跟Datawhale的合作。我们<strong>去年3月</strong>在浙大签了合作协议，<strong>去年11月</strong>在中国开源年会上联合发布了《OPEN AI通识课》，覆盖了全国<strong>3000所以上</strong>的高校师生，今年3月又一起办了通义灵码进浙大的校园活动。</p>
+      <p>Datawhale是目前国内最大的AI开源学习社区，开源课程覆盖3000多所高校。智海Mo提供平台基础设施，他们提供课程内容，两边形成了<strong>内容与平台的协作</strong>。</p>
+    </div>
+
+    <div class="slide-notes" id="notes-s05">
+      <div class="time-hint">⏱ 约60秒</div>
+      <h4>页5 · 四项贡献 + 真实案例</h4>
+      <p>那具体到101计划，智海Mo能贡献什么？我总结四点。</p>
+      <p><strong>第一，课程承载。</strong> 我们已经完整支撑了15+10+2门课程体系的上课、学习、评估全流程。</p>
+      <p><strong>第二，跨校协同。</strong> 华东六校AI+X微专业的模式可以直接迁移到101计划15所试点高校，降低共建共选的技术落地成本。</p>
+      <p><strong>第三，开源生态。</strong> OPEN AI通识课已经在3000多所高校落地，可以作为101计划课程体系的有益补充。</p>
+      <p><strong>第四，弹性算力。</strong> 跨校算力池加一键课程配套镜像，让师生专注学习，而不是被环境配置卡住。</p>
+      <p>这三个案例——浙大「人工智能引论」6300名学生规模、六校微专业协同教学、COSCon'24 OPEN通识课发布——都是<strong>已经验证过的真实项目，不是概念。</strong></p>
+    </div>
+
+    <div class="slide-notes" id="notes-s06">
+      <div class="time-hint">⏱ 约40秒</div>
+      <h4>页6 · 伙伴定位</h4>
+      <p>最后，我想说清楚智海Mo在101计划生态里的定位。</p>
+      <p>我们<strong>不是</strong>课程编写者，<strong>不是</strong>教材出版方，我们是<strong>数字化教学基础设施</strong>——让已经设计好的课程真正跑起来。</p>
+      <p>对上，我们是101计划课程落地的教学支撑伙伴；对下，我们帮试点高校降低独立建设AI教学平台的成本；横向，我们跟Datawhale等开源社区、算力供应商形成生态协作。</p>
+      <p>简单说就是一句话：<strong>教材有大纲，平台找智海。</strong></p>
+    </div>
+
+    <div class="slide-notes" id="notes-s07">
+      <div class="time-hint">⏱ 约30秒</div>
+      <h4>页7 · 结语</h4>
+      <p>智海Mo已深度参与华东六校协同教学、Datawhale开源课程生态、规模化AI课程承载，我们愿意用这些经过验证的教学支撑能力，服务101计划15所试点高校。</p>
+      <p><strong>谢谢大家。</strong></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- 01 COVER -->
+<div class="slide slide-cover active" id="s01">
+  <div class="eyebrow">温州 · 2026年5月30日</div>
+  <h1>智海Mo平台 × CS&AI「101计划」<br>产教融合实践路径</h1>
+  <p class="subtitle">从华东六校 AI+X 微专业到 OPEN AI通识课——智海Mo如何承载101计划课程体系</p>
+  <div class="meta">
+    <div class="name">李骏翔 · 浙江大学</div>
+    <div class="role">智海Mo人工智能教学实训平台联合创始人</div>
+    <div class="role">浙江大学上海高等研究院人工智能高等教育联合创新中心副主任</div>
+  </div>
+</div>
+
+<!-- 02 平台概览 + 核心功能（合并） -->
+<div class="slide slide-content" id="s02">
+  <div class="section-label">01 平台概览</div>
+  <h2>智海Mo平台：定位、能力与核心功能</h2>
+  <div class="grid-2">
+    <div class="col">
+      <div class="badge green">平台基因</div>
+      <p class="body-text">智海Mo诞生于浙江大学，是潘云鹤院士发起的「智海」新一代人工智能科教平台的<strong>核心组成部分</strong>。</p>
+      <div class="doc-card card-accent" style="margin-bottom:10px;">
+        <h3>核心荣誉</h3>
+        <p>教育部首批「人工智能+高等教育」典型案例（全国首批18个）</p>
+        <p>核心技术获教育部科技进步一等奖</p>
+      </div>
+      <div class="label-row">
+        <span class="lb">潘云鹤院士领衔</span>
+        <span class="lb">101计划核心教材整合</span>
+        <span class="lb">15+10+2课程体系</span>
+      </div>
+      <div class="doc-card card-violet" style="margin-bottom:10px;">
+        <h3>面向101计划课程体系</h3>
+        <p>完整支撑15门主干核心 + 10门拓展 + 2门综合实验课程的学习、练习、评估全流程，并整合课程配套算力与实训环境。</p>
+      </div>
+      <div class="doc-card" style="background:var(--border-subtle);border:none;margin-bottom:8px;">
+        <h3 style="font-size:16px;">核心功能概览</h3>
+        <p>上课 · 学习 · 评估 · 算力 · 环境 · 跨校协同</p>
+      </div>
+      <div class="pill-row">
+        <div class="pill"><div class="v">50+</div><div class="lbl">服务院校</div></div>
+        <div class="pill green"><div class="v">15万+</div><div class="lbl">师生用户</div></div>
+        <div class="pill yellow"><div class="v">300+</div><div class="lbl">标准课程</div></div>
+        <div class="pill cyan"><div class="v">2000+</div><div class="lbl">数据集</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="badge">教学支撑</div>
+      <div class="doc-card card-accent" style="margin-bottom:8px;">
+        <h3>上课 · 学习 · 评估</h3>
+        <p>SPOC授课与Mo-Tutor智能导学；一站式Jupyter Notebook实训环境；「学-练-评」闭环与代码自动评测。</p>
+      </div>
+      <div class="doc-card card-violet" style="margin-bottom:8px;">
+        <h3>算力 · 环境</h3>
+        <p>跨校算力池按需分配；一键课程镜像，免除手动配置与运维负担。</p>
+      </div>
+      <div class="doc-card card-yellow" style="margin-bottom:8px;">
+        <h3>跨校协同</h3>
+        <p>支撑华东六校「共建共选、学分互认」机制，降低院校协同的技术落地成本。</p>
+      </div>
+      <div class="hbox">
+        <h4>平台定位</h4>
+        <p>智海Mo = 上课系统 + 实训环境 + 自动评测 + 弹性算力，让「课程大纲」真正落地。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 101计划缺口（保留独立页） -->
+<div class="slide slide-content" id="s03">
+  <div class="section-label">02 落地缺口</div>
+  <h2>101计划的落地缺口：课程到教学的最后一公里</h2>
+  <div class="grid-2">
+    <div class="col">
+      <div class="doc-card card-yellow" style="margin-bottom:10px;">
+        <h3>课程体系已就绪</h3>
+        <p>15门主干核心 + 10门拓展 + 2门综合实验；12本核心教材已发布；吴飞、潘云鹤《人工智能引论》正式出版。</p>
+      </div>
+      <div class="doc-card card-accent" style="margin-bottom:10px;">
+        <h3>教学支撑尚有缺口</h3>
+        <p>课程大纲完整，但配套的<strong>上课系统、学生学习工具、成果评估体系、算力整合、环境整备</strong>需要各校自行解决。</p>
+      </div>
+      <div class="doc-card card-cyan">
+        <h3>院校间协同机制待完善</h3>
+        <p>15所试点高校进度不一，缺乏统一的数字化教学基础设施，导致共建共选、学分互认的落地成本高。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="badge muted">101计划课程落地五要素</div>
+      <table class="data-table">
+        <thead><tr><th>要素</th><th>现状</th><th>缺口</th></tr></thead>
+        <tbody>
+          <tr><td>上课系统</td><td>各校自建或借用MOOC平台</td><td>缺统一专业的AI课程平台</td></tr>
+          <tr><td>学生学习</td><td>Moodle/慕课/本地工具</td><td>缺一站式动手实训环境</td></tr>
+          <tr><td>成果评估</td><td>人工阅卷或通用作业系统</td><td>缺AI辅助的自动化评估</td></tr>
+          <tr><td>算力整合</td><td>各校独立GPU集群</td><td>缺跨校算力共享机制</td></tr>
+          <tr><td>环境整备</td><td>手动配置或IT代维</td><td>缺一键化课程配套环境</td></tr>
+        </tbody>
+      </table>
+      <div class="hbox" style="margin-top:12px;">
+        <h4>关键挑战</h4>
+        <p>「有教材、有大纲，缺的是让教师少操心、让学生动手做的平台。」</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 华东六校 + Datawhale（合并） -->
+<div class="slide slide-content" id="s04">
+  <div class="section-label">03 协同教学案例</div>
+  <h2>华东六校 AI+X 微专业 &amp; 智海Mo × Datawhale 合作</h2>
+  <div class="grid-2">
+    <div class="col">
+      <div class="sec-title">华东六校 AI+X 微专业</div>
+      <p class="body-text" style="margin-bottom:10px;">2021年浙大牵头，联合复旦、上交、南大、中科大、同济共建 AI+X 微专业。学分可转换、证书六校共签。</p>
+      <div class="doc-card card-yellow" style="margin-bottom:8px;">
+        <h3>培养模式</h3>
+        <p>共建共选 · 学分互认 · 证书共签 · SPOC授课</p>
+      </div>
+      <div class="badge muted" style="margin-bottom:8px;">华东六校成员</div>
+      <ul class="univ-list">
+        <li><div class="dot"></div><div class="name">浙江大学</div><div class="note">牵头 · 人工智能协会承办</div></li>
+        <li><div class="dot"></div><div class="name">复旦大学</div><div class="note">共建共选</div></li>
+        <li><div class="dot"></div><div class="name">上海交通大学</div><div class="note">共建共选</div></li>
+        <li><div class="dot"></div><div class="name">南京大学</div><div class="note">共建共选</div></li>
+        <li><div class="dot"></div><div class="name">中国科学技术大学</div><div class="note">共建共选</div></li>
+        <li><div class="dot"></div><div class="name">同济大学</div><div class="note">共建共选</div></li>
+      </ul>
+      <div class="hbox">
+        <h4>智海Mo的角色</h4>
+        <p>为六校提供统一数字化教学平台，实现跨校学分互认的教务与技术衔接。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-title">智海Mo × Datawhale 合作时间线</div>
+      <div class="tl" style="margin-top:10px;margin-bottom:10px;">
+        <div class="tl-item">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="tl-dot"></div><div class="tl-line" style="height:22px;"></div></div>
+          <div><h4>2024年3月 · AI+X高校行</h4><p>智海Mo与Datawhale在浙大签署合作协议，杭州市人工智能学会联合主办。</p></div>
+        </div>
+        <div class="tl-item">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="tl-dot" style="background:var(--accent-2);"></div><div class="tl-line" style="height:22px;"></div></div>
+          <div><h4>2024年11月 · COSCon'24</h4><p>中国开源年会上正式发布《OPEN AI通识课》，覆盖全国3000+高校师生。</p></div>
+        </div>
+        <div class="tl-item">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="tl-dot" style="background:var(--yellow);"></div><div class="tl-line" style="height:22px;"></div></div>
+          <div><h4>2025年3月 · 通义灵码进浙大</h4><p>Datawhale × 阿里云通义灵码 × 浙大，紫金港校区校园见面会成功举办。</p></div>
+        </div>
+        <div class="tl-item">
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="tl-dot" style="background:var(--cyan);"></div></div>
+          <div><h4>持续深化 · OPEN课程体系</h4><p>开源共创、动手实践、产学融合，共建AI+X复合型人才培养生态。</p></div>
+        </div>
+      </div>
+      <div class="doc-card card-accent" style="margin-bottom:8px;">
+        <h3>OPEN 1+X AI通识课</h3>
+        <p>国内首个面向高校各学科师生的人工智能通识培养方案，由Datawhale与浙大智海Mo联合发起。</p>
+      </div>
+      <div class="doc-card card-violet">
+        <h3>Datawhale 定位</h3>
+        <p>国内最大AI开源学习社区，开源课程被<strong>全球3000+所高校</strong>采用，与清华、浙大、上交等深度合作。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 四项贡献 + 三个案例（合并） -->
+<div class="slide slide-content" id="s05">
+  <div class="section-label">04 核心贡献</div>
+  <h2>面向101计划的四项贡献与真实案例</h2>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="doc-card card-accent">
+      <div class="badge" style="margin-bottom:6px;">一 · 课程承载</div>
+      <h3>101计划课程全流程平台</h3>
+      <p>完整承载15+10+2门课程的上课、学习、评估全流程。</p>
+    </div>
+    <div class="doc-card card-violet">
+      <div class="badge violet" style="margin-bottom:6px;">二 · 跨校协同</div>
+      <h3>华东六校AI+X微专业经验</h3>
+      <p>已验证「共建共选、学分互认、证书共签」模型，可迁移至101计划15所试点高校。</p>
+    </div>
+    <div class="doc-card card-yellow">
+      <div class="badge yellow" style="margin-bottom:6px;">三 · 开源生态</div>
+      <h3>Datawhale开源课程生态接入</h3>
+      <p>OPEN AI通识课已在3000+高校落地，可整合进101计划课程生态。</p>
+    </div>
+    <div class="doc-card card-cyan">
+      <div class="badge cyan" style="margin-bottom:6px;">四 · 弹性算力</div>
+      <h3>算力与环境的即开即用</h3>
+      <p>跨校GPU算力池与一键课程配套镜像，让师生专注学习而非运维。</p>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="doc-card card-accent">
+      <div class="badge muted" style="margin-bottom:6px;">案例一</div>
+      <h3>浙大「人工智能引论」</h3>
+      <p>依托智海平台，面向全校6300+名本科生开设人工智能通识课程，整合101计划核心教材。</p>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">✅ 潘云鹤院士领衔 &nbsp; ✅ 大规模授课验证</div>
+    </div>
+    <div class="doc-card card-violet">
+      <div class="badge violet" style="margin-bottom:6px;">案例二</div>
+      <h3>华东六校 AI+X 微专业</h3>
+      <p>智海Mo提供SPOC支撑，实现六校「共建共选、学分互认」协同教学。</p>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">✅ 跨校协同 &nbsp; ✅ SPOC授课 &nbsp; ✅ 联合证书</div>
+    </div>
+    <div class="doc-card card-yellow">
+      <div class="badge yellow" style="margin-bottom:6px;">案例三</div>
+      <h3>OPEN AI通识课 × COSCon'24</h3>
+      <p>与Datawhale联合发布，开源共创，链接全国3000+所高校师生。</p>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">✅ 开源生态 &nbsp; ✅ 产学融合 &nbsp; ✅ 3000+高校</div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 伙伴定位（保留独立页） -->
+<div class="slide slide-content" id="s06">
+  <div class="section-label">05 伙伴定位</div>
+  <h2>智海Mo在101计划生态中的伙伴定位</h2>
+  <p class="body-text" style="margin-bottom:16px;">智海Mo不是课程编写者，不是教材出版方，是101计划课程的<strong>数字化教学基础设施</strong>——让已经设计好的课程真正跑起来。</p>
+  <div class="grid-2">
+    <div class="col">
+      <div class="doc-card card-accent" style="margin-bottom:10px;">
+        <h3>对上（101计划）</h3>
+        <p>承载课程、赋能教学、连接算力、支撑评估，做101计划课程落地的技术伙伴。</p>
+      </div>
+      <div class="doc-card card-violet" style="margin-bottom:10px;">
+        <h3>对下（试点高校）</h3>
+        <p>降低每所高校独立建设AI教学平台的成本，让院校专注教学而非平台运维。</p>
+      </div>
+      <div class="doc-card card-yellow">
+        <h3>横向（生态伙伴）</h3>
+        <p>与Datawhale等开源社区、算力供应商、AI工具厂商形成生态协作。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="badge muted">与101计划各角色的协作关系</div>
+      <table class="data-table">
+        <thead><tr><th>角色</th><th>智海Mo提供的价值</th></tr></thead>
+        <tbody>
+          <tr><td>101计划课程组</td><td>课程数字化承载、上课与评估平台</td></tr>
+          <tr><td>15所试点高校</td><td>统一教学基础设施，降低建设成本</td></tr>
+          <tr><td>授课教师</td><td>省去平台运维，专注教学内容</td></tr>
+          <tr><td>学生</td><td>一站式实训环境，即开即用算力</td></tr>
+          <tr><td>Datawhale等社区</td><td>平台接入、课程发行、产学融合</td></tr>
+          <tr><td>算力供应商</td><td>跨校算力整合与调度</td></tr>
+        </tbody>
+      </table>
+      <div class="hbox" style="margin-top:12px;">
+        <h4>平台定位</h4>
+        <p>「教材有大纲，平台找智海」——智海Mo愿做101计划课程落地的教学支撑伙伴。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 CLOSING -->
+<div class="slide slide-section" id="s07">
+  <div class="tag">结语 · CLOSING</div>
+  <div class="quote">教材有大纲，平台找智海</div>
+  <p class="sub">智海Mo已深度参与华东六校协同教学、Datawhale开源课程生态、规模化AI课程承载，<br>愿以经过验证的教学支撑能力，服务101计划15所试点高校。</p>
+  <div class="pill-row" style="justify-content:flex-start;margin-bottom:28px;">
+    <div class="pill"><div class="v">50+</div><div class="lbl">院校服务经验</div></div>
+    <div class="pill green"><div class="v">15万+</div><div class="lbl">师生用户</div></div>
+    <div class="pill yellow"><div class="v">300+</div><div class="lbl">标准课程</div></div>
+    <div class="pill violet"><div class="v">教育部</div><div class="lbl">首批典型案例</div></div>
+  </div>
+  <div class="meta">李骏翔 · 浙大智海Mo · 温州 · 2026年5月30日</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     讲者备注 — 每页对应一段逐字稿
+     ══════════════════════════════════════════ -->
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let current = 0;
+
+function show(n) {
+  slides[current].classList.remove('active');
+  current = (n + total) % total;
+  slides[current].classList.add('active');
+  document.getElementById('counter').textContent = `${current + 1} / ${total}`;
+  document.getElementById('progress').style.width = `${((current + 1) / total) * 100}%`;
+  localStorage.setItem('deck-slide', current);
+  updateNotes();
+}
+
+function next() { show(current + 1); }
+function prev() { show(current - 1); }
+
+function toggleNotes() {
+  const panel = document.getElementById('notesPanel');
+  panel.classList.toggle('open');
+  updateNotes();
+}
+
+function updateNotes() {
+  const notes = document.querySelectorAll('.slide-notes');
+  notes.forEach(n => n.classList.remove('active'));
+  const target = document.getElementById('notes-s' + String(current + 1).padStart(2, '0'));
+  if (target) target.classList.add('active');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') next();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp') prev();
+  if (e.key === 's' || e.key === 'S') toggleNotes();
+});
+const saved = localStorage.getItem('deck-slide');
+if (saved !== null) show(parseInt(saved));
+</script>
+</body>
+</html>
